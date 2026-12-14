@@ -169,5 +169,17 @@ log.append({
     "səbəb": "Müştərisi tapılmayan sifarişlər sayıldı (təsir_edən_sətir); left join sifarişləri itirmir, qərar növbəti addımda",
 })
 
+
+# Addım 11: müştərisi tapılmayan sifarişlər (şəhər = Naməlum)
+merged["city"] = merged["city"].fillna("Naməlum")
+log.append({
+    "addım": "orders: müştərisi tapılmayan sifarişlərin şəhəri Naməlum edildi",
+    "əvvəl_sətir": len(merged),
+    "sonra_sətir": len(merged),
+    "təsir_edən_sətir": orphan_mask.sum(),
+    "səbəb": "30 customer_id (2231-2260) müştəri cədvəlində yoxdur; sifarişlər həqiqidir, silmək gəliri və 4(b) hesabını pozardı",
+})
+print(merged["city"].value_counts())
+
 pd.DataFrame(log).to_csv("cleaning_log.csv", index=False)
 print(pd.DataFrame(log).to_string())

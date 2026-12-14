@@ -10,3 +10,4 @@ orders: boş məbləğlər saxlanıldı,61093,61093,160,"Sifarişlər həqiqidir
 customers: telefon formatı standartlaşdırıldı,2230,2230,1524,"3 fərqli yazılış (+994 50 ..., (055) ..., 050-...) vahid +994 XX XXXXXXX formatına gətirildi, ardıcıllıq üçün"
 customers: boş email-lər saxlanıldı,2230,2230,88,Email analitik cədvəllərdə istifadə olunmur; müştərini silmək onun sifarişlərini birləşdirmədə itirərdi
 "orders + customers: left join (validate=m:1, indicator=True)",61093,61093,813,"Müştərisi tapılmayan sifarişlər sayıldı (təsir_edən_sətir); left join sifarişləri itirmir, qərar növbəti addımda"
+orders: müştərisi tapılmayan sifarişlərin şəhəri Naməlum edildi,61093,61093,813,"30 customer_id (2231-2260) müştəri cədvəlində yoxdur; sifarişlər həqiqidir, silmək gəliri və 4(b) hesabını pozardı"
