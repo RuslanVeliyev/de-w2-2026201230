@@ -183,3 +183,7 @@ print(merged["city"].value_counts())
 
 pd.DataFrame(log).to_csv("cleaning_log.csv", index=False)
 print(pd.DataFrame(log).to_string())
+
+# Təmizlənmiş cədvəli analiz üçün saxla (.gitignore-dadır, git-ə getmir)
+merged.drop(columns="_merge").to_csv(f"cleaned_{ID}.csv", index=False)
+print("saxlandı:", f"cleaned_{ID}.csv", len(merged), "sətir")
