@@ -9,3 +9,4 @@ orders: ekstrem məbləğlər 1000-ə bölündü,61093,61093,129,"1000-dən böy
 orders: boş məbləğlər saxlanıldı,61093,61093,160,"Sifarişlər həqiqidir, tarixləri 4(b) üçün lazımdır; doldurmaq uydurma rəqəm əlavə edər; pivotda boş dəyər cəmə daxil olmur"
 customers: telefon formatı standartlaşdırıldı,2230,2230,1524,"3 fərqli yazılış (+994 50 ..., (055) ..., 050-...) vahid +994 XX XXXXXXX formatına gətirildi, ardıcıllıq üçün"
 customers: boş email-lər saxlanıldı,2230,2230,88,Email analitik cədvəllərdə istifadə olunmur; müştərini silmək onun sifarişlərini birləşdirmədə itirərdi
+"orders + customers: left join (validate=m:1, indicator=True)",61093,61093,813,"Müştərisi tapılmayan sifarişlər sayıldı (təsir_edən_sətir); left join sifarişləri itirmir, qərar növbəti addımda"

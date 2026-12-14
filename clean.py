@@ -151,5 +151,23 @@ log.append({
     "səbəb": "Email analitik cədvəllərdə istifadə olunmur; müştərini silmək onun sifarişlərini birləşdirmədə itirərdi",
 })
 
+
+# Addım 10: sifarişlərin müştərilərlə birləşdirilməsi
+merged = orders.merge(customers, on="customer_id", how="left",
+                      validate="m:1", indicator=True)
+orphan_mask = merged["_merge"] == "left_only"
+print(merged["_merge"].value_counts())
+print("müştərisi tapılmayan unikal customer_id:",
+      merged.loc[orphan_mask, "customer_id"].nunique())
+print("sifarişi olmayan müştəri:",
+      (~customers["customer_id"].isin(orders["customer_id"])).sum())
+log.append({
+    "addım": "orders + customers: left join (validate=m:1, indicator=True)",
+    "əvvəl_sətir": len(orders),
+    "sonra_sətir": len(merged),
+    "təsir_edən_sətir": orphan_mask.sum(),
+    "səbəb": "Müştərisi tapılmayan sifarişlər sayıldı (təsir_edən_sətir); left join sifarişləri itirmir, qərar növbəti addımda",
+})
+
 pd.DataFrame(log).to_csv("cleaning_log.csv", index=False)
 print(pd.DataFrame(log).to_string())
