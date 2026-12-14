@@ -39,5 +39,27 @@ log.append({
 })
 print(orders["status"].value_counts())
 
+
+# Addım 3: şəhər adlarının standartlaşdırılması
+city_map = {
+    "baku": "Bakı", "baki": "Bakı", "bakı": "Bakı",
+    "ganja": "Gəncə", "gence": "Gəncə", "gəncə": "Gəncə",
+    "lankaran": "Lənkəran", "lənkəran": "Lənkəran",
+    "sumgait": "Sumqayıt", "sumqayıt": "Sumqayıt",
+}
+before_unique = customers["city"].nunique()
+cleaned = customers["city"].str.strip().str.lower().map(city_map)
+assert cleaned.notna().all(), "xəritədə olmayan şəhər var"
+changed = (customers["city"] != cleaned).sum()
+customers["city"] = cleaned
+log.append({
+    "addım": "customers: şəhər adları standartlaşdırıldı",
+    "əvvəl_sətir": len(customers),
+    "sonra_sətir": len(customers),
+    "təsir_edən_sətir": changed,
+    "səbəb": f"{before_unique} yazılış 4 şəhərə endirildi, pivot düzgün qruplaşsın",
+})
+print(customers["city"].value_counts())
+
 pd.DataFrame(log).to_csv("cleaning_log.csv", index=False)
 print(pd.DataFrame(log).to_string())

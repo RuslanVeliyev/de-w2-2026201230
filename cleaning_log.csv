@@ -2,3 +2,4 @@ addım,əvvəl_sətir,sonra_sətir,təsir_edən_sətir,səbəb
 orders: dublikatlar silindi,61591,61230,361,Tam eyni sətirlər eyni sifarişin təkrarıdır
 customers: dublikatlar silindi,2246,2230,16,"Eyni müştəri bir neçə dəfə yazılıb, birləşdirmədə sətir artımına səbəb olar"
 orders: status kiçik hərfə çevrildi,61230,61230,15175,"Completed və completed eyni statusdur, ardıcıllıq pozulub"
+customers: şəhər adları standartlaşdırıldı,2230,2230,1382,"11 yazılış 4 şəhərə endirildi, pivot düzgün qruplaşsın"
