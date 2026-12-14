@@ -61,5 +61,18 @@ log.append({
 })
 print(customers["city"].value_counts())
 
+
+# Addım 4: 15.03.2027 tarixli sətirlər
+orders["order_date"] = pd.to_datetime(orders["order_date"], format="%d.%m.%Y")
+before = len(orders)
+orders = orders[orders["order_date"].dt.year == 2026]
+log.append({
+    "addım": "orders: 2027 tarixli sətirlər silindi",
+    "əvvəl_sətir": before,
+    "sonra_sətir": len(orders),
+    "təsir_edən_sətir": before - len(orders),
+    "səbəb": "Bütün 137 sətir eyni gündədir (15.03.2027), data 2026-dır, düzəltmək üçün əsas yoxdur",
+})
+
 pd.DataFrame(log).to_csv("cleaning_log.csv", index=False)
 print(pd.DataFrame(log).to_string())

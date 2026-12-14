@@ -3,3 +3,4 @@ orders: dublikatlar silindi,61591,61230,361,Tam eyni sətirlər eyni sifarişin 
 customers: dublikatlar silindi,2246,2230,16,"Eyni müştəri bir neçə dəfə yazılıb, birləşdirmədə sətir artımına səbəb olar"
 orders: status kiçik hərfə çevrildi,61230,61230,15175,"Completed və completed eyni statusdur, ardıcıllıq pozulub"
 customers: şəhər adları standartlaşdırıldı,2230,2230,1382,"11 yazılış 4 şəhərə endirildi, pivot düzgün qruplaşsın"
+orders: 2027 tarixli sətirlər silindi,61230,61093,137,"Bütün 137 sətir eyni gündədir (15.03.2027), data 2026-dır, düzəltmək üçün əsas yoxdur"
