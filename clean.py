@@ -115,5 +115,29 @@ log.append({
     "səbəb": "Sifarişlər həqiqidir, tarixləri 4(b) üçün lazımdır; doldurmaq uydurma rəqəm əlavə edər; pivotda boş dəyər cəmə daxil olmur",
 })
 
+
+# Addım 8: telefon formatının standartlaşdırılması
+def norm_phone(p):
+    digits = "".join(ch for ch in p if ch.isdigit())
+    if len(digits) == 12 and digits.startswith("994"):
+        digits = digits[3:]
+    elif len(digits) == 10 and digits.startswith("0"):
+        digits = digits[1:]
+    return digits
+
+national = customers["phone"].map(norm_phone)
+assert (national.str.len() == 9).all(), "9 rəqəmli olmayan nömrə var"
+new_phone = "+994 " + national.str[:2] + " " + national.str[2:]
+changed = (customers["phone"] != new_phone).sum()
+customers["phone"] = new_phone
+log.append({
+    "addım": "customers: telefon formatı standartlaşdırıldı",
+    "əvvəl_sətir": len(customers),
+    "sonra_sətir": len(customers),
+    "təsir_edən_sətir": changed,
+    "səbəb": "3 fərqli yazılış (+994 50 ..., (055) ..., 050-...) vahid +994 XX XXXXXXX formatına gətirildi, ardıcıllıq üçün",
+})
+print(customers["phone"].head(8).to_string())
+
 pd.DataFrame(log).to_csv("cleaning_log.csv", index=False)
 print(pd.DataFrame(log).to_string())
