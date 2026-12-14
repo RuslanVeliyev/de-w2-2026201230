@@ -103,5 +103,17 @@ log.append({
 })
 print("qalan 1000-dən böyük:", (orders["amount"] > 1000).sum(), "| max:", orders["amount"].max())
 
+
+# Addım 7: boş məbləğlər (saxlanılır)
+missing = orders["amount"].isna().sum()
+print("boş amount (saxlanılır):", missing)
+log.append({
+    "addım": "orders: boş məbləğlər saxlanıldı",
+    "əvvəl_sətir": len(orders),
+    "sonra_sətir": len(orders),
+    "təsir_edən_sətir": missing,
+    "səbəb": "Sifarişlər həqiqidir, tarixləri 4(b) üçün lazımdır; doldurmaq uydurma rəqəm əlavə edər; pivotda boş dəyər cəmə daxil olmur",
+})
+
 pd.DataFrame(log).to_csv("cleaning_log.csv", index=False)
 print(pd.DataFrame(log).to_string())
