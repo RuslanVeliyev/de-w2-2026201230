@@ -26,5 +26,18 @@ customers = customers.drop_duplicates()
 log_step("customers: dublikatlar silindi", before, len(customers),
          "Eyni müştəri bir neçə dəfə yazılıb, birləşdirmədə sətir artımına səbəb olar")
 
+
+# Addım 2: status yazılışının standartlaşdırılması
+changed = (orders["status"] != orders["status"].str.strip().str.lower()).sum()
+orders["status"] = orders["status"].str.strip().str.lower()
+log.append({
+    "addım": "orders: status kiçik hərfə çevrildi",
+    "əvvəl_sətir": len(orders),
+    "sonra_sətir": len(orders),
+    "təsir_edən_sətir": changed,
+    "səbəb": "Completed və completed eyni statusdur, ardıcıllıq pozulub",
+})
+print(orders["status"].value_counts())
+
 pd.DataFrame(log).to_csv("cleaning_log.csv", index=False)
 print(pd.DataFrame(log).to_string())
