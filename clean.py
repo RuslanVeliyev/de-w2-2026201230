@@ -74,5 +74,19 @@ log.append({
     "səbəb": "Bütün 137 sətir eyni gündədir (15.03.2027), data 2026-dır, düzəltmək üçün əsas yoxdur",
 })
 
+
+# Addım 5: mənfi məbləğlər
+neg = orders["amount"] < 0
+changed = neg.sum()
+orders.loc[neg, "amount"] = orders.loc[neg, "amount"].abs()
+log.append({
+    "addım": "orders: mənfi məbləğlər abs() ilə düzəldildi",
+    "əvvəl_sətir": len(orders),
+    "sonra_sətir": len(orders),
+    "təsir_edən_sətir": changed,
+    "səbəb": "Mənfilərin mütləq qiyməti normal məbləğlərlə eyni paylanmadadır (median 31.08 və 33.03), işarə səhvi ehtimalı yüksəkdir",
+})
+print("mənfi qalıb:", (orders["amount"] < 0).sum(), "| min amount:", orders["amount"].min())
+
 pd.DataFrame(log).to_csv("cleaning_log.csv", index=False)
 print(pd.DataFrame(log).to_string())
