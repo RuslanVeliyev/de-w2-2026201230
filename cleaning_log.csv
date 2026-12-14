@@ -5,3 +5,4 @@ orders: status kiçik hərfə çevrildi,61230,61230,15175,"Completed və complet
 customers: şəhər adları standartlaşdırıldı,2230,2230,1382,"11 yazılış 4 şəhərə endirildi, pivot düzgün qruplaşsın"
 orders: 2027 tarixli sətirlər silindi,61230,61093,137,"Bütün 137 sətir eyni gündədir (15.03.2027), data 2026-dır, düzəltmək üçün əsas yoxdur"
 orders: mənfi məbləğlər abs() ilə düzəldildi,61093,61093,365,"Mənfilərin mütləq qiyməti normal məbləğlərlə eyni paylanmadadır (median 31.08 və 33.03), işarə səhvi ehtimalı yüksəkdir"
+orders: ekstrem məbləğlər 1000-ə bölündü,61093,61093,129,"1000-dən böyük dəyərlərin demək olar ki, hamısı tam ədəddir (normal məbləğlərdə 0.95%), 1000-ə bölünəndə normal aralığa düşür"

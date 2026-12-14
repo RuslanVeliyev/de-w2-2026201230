@@ -88,5 +88,20 @@ log.append({
 })
 print("mənfi qalıb:", (orders["amount"] < 0).sum(), "| min amount:", orders["amount"].min())
 
+
+# Addım 6: ekstrem məbləğlər (1000-ə vurulma səhvi)
+big = orders["amount"] > 1000
+fix = big & (orders["amount"] % 1 == 0)
+print("1000-dən böyük:", big.sum(), "| onlardan tam ədəd:", fix.sum())
+orders.loc[fix, "amount"] = orders.loc[fix, "amount"] / 1000
+log.append({
+    "addım": "orders: ekstrem məbləğlər 1000-ə bölündü",
+    "əvvəl_sətir": len(orders),
+    "sonra_sətir": len(orders),
+    "təsir_edən_sətir": fix.sum(),
+    "səbəb": "1000-dən böyük dəyərlərin demək olar ki, hamısı tam ədəddir (normal məbləğlərdə 0.95%), 1000-ə bölünəndə normal aralığa düşür",
+})
+print("qalan 1000-dən böyük:", (orders["amount"] > 1000).sum(), "| max:", orders["amount"].max())
+
 pd.DataFrame(log).to_csv("cleaning_log.csv", index=False)
 print(pd.DataFrame(log).to_string())
