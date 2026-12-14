@@ -1,0 +1,3 @@
+addım,əvvəl_sətir,sonra_sətir,təsir_edən_sətir,səbəb
+orders: dublikatlar silindi,61591,61230,361,Tam eyni sətirlər eyni sifarişin təkrarıdır
+customers: dublikatlar silindi,2246,2230,16,"Eyni müştəri bir neçə dəfə yazılıb, birləşdirmədə sətir artımına səbəb olar"
