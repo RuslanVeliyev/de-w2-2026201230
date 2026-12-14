@@ -8,3 +8,4 @@ orders: mənfi məbləğlər abs() ilə düzəldildi,61093,61093,365,"Mənfilər
 orders: ekstrem məbləğlər 1000-ə bölündü,61093,61093,129,"1000-dən böyük dəyərlərin demək olar ki, hamısı tam ədəddir (normal məbləğlərdə 0.95%), 1000-ə bölünəndə normal aralığa düşür"
 orders: boş məbləğlər saxlanıldı,61093,61093,160,"Sifarişlər həqiqidir, tarixləri 4(b) üçün lazımdır; doldurmaq uydurma rəqəm əlavə edər; pivotda boş dəyər cəmə daxil olmur"
 customers: telefon formatı standartlaşdırıldı,2230,2230,1524,"3 fərqli yazılış (+994 50 ..., (055) ..., 050-...) vahid +994 XX XXXXXXX formatına gətirildi, ardıcıllıq üçün"
+customers: boş email-lər saxlanıldı,2230,2230,88,Email analitik cədvəllərdə istifadə olunmur; müştərini silmək onun sifarişlərini birləşdirmədə itirərdi

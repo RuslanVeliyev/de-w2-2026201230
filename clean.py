@@ -139,5 +139,17 @@ log.append({
 })
 print(customers["phone"].head(8).to_string())
 
+
+# Addım 9: boş email-lər (saxlanılır)
+missing_email = customers["email"].isna().sum()
+print("boş email (saxlanılır):", missing_email)
+log.append({
+    "addım": "customers: boş email-lər saxlanıldı",
+    "əvvəl_sətir": len(customers),
+    "sonra_sətir": len(customers),
+    "təsir_edən_sətir": missing_email,
+    "səbəb": "Email analitik cədvəllərdə istifadə olunmur; müştərini silmək onun sifarişlərini birləşdirmədə itirərdi",
+})
+
 pd.DataFrame(log).to_csv("cleaning_log.csv", index=False)
 print(pd.DataFrame(log).to_string())
